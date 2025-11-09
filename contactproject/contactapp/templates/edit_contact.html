@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>{{ contact|default:"Add" }} Contact</h2>
+
+<form method="post" enctype="multipart/form-data" class="card p-4 shadow-sm">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    {% if contact.profile_pic %}
+        <img src="{{ contact.profile_pic.url }}" width="70" class="mt-2 rounded">
+    {% endif %}
+
+    <button class="btn btn-success mt-2">Save</button>
+    <a href="{% url 'home' %}" class="btn btn-secondary mt-2">Cancel</a>
+</form>
+
+{% endblock %}

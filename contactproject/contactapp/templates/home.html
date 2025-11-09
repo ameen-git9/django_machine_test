@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Contact List</h2>
+    <a href="{% url 'addcontact' %}" class="btn btn-primary">Add Contact</a>
+</div>
+
+<div class="row">
+    {% for contact in contacts %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+
+            {% if contact.profile_pic %}
+            <img src="{{ contact.profile_pic.url }}" class="card-img-top" style="height:200px;object-fit:cover;">
+            {% else %}
+            <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top">
+            {% endif %}
+
+            <div class="card-body">
+                <h5>{{ contact.name }}</h5>
+                <p>{{ contact.email }}<br>{{ contact.phone }}</p>
+
+                <a href="{% url 'editcontact' contact.id %}" class="btn btn-warning btn-sm">Edit</a>
+                <form action="{% url 'deletecontact' contact.id %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No contacts found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
